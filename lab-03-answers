@@ -1,52 +1,53 @@
 ANSWERS
 
 (2)
-(c) Training MSE: XXXX
-(d) Test MSE: XXXX 
-(e) Your answer: XXXX
+(c) Training MSE: 1.5351
+(d) Test MSE: 1.7543 
+(e) Your answer: The test MSE is much smaller than the variance of the response variable, with a ratio of approximately 0.12. This indicates that the model explains a large portion of the variability in temperature and has strong predictive performance. The similarity between training and test MSE suggests the model generalizes well and is not severely overfit.
 
 
 (3)
 (b) 
-Feature 1: XXXX (coef: XXXX)
-Feature 2: XXXX (coef: XXXX)
-Feature 3: XXXX (coef: XXXX)
+Feature 1: Salnty Depthm (coef: 147.569)
+Feature 2: Salnty Dry_T (coef: 35.153)
+Feature 3: Salnty O2ml_L (coef: 32.217)
 
 (c) 
-Feature 1: XXXX (coef: XXXX)
-Feature 2: XXXX (coef: XXXX)
-Feature 3: XXXX (coef: XXXX)
+Feature 1: Depthm (coef: -146.551)
+Feature 2: O2ml_L (coef: -37.244)
+Feature 3: Dry_T (coef: -34.383)
 
-(d) y-intercept: XXXX 
+(d) y-intercept: 217.471 
 
 (4) 
 (c1) Best hyperparameters: 
-* strategy: XXXX
-* poly degree: XXXX
-* n neighbors: XXXX
-* weight: XXXX
-(c2) Best MSE: XXXX
-(d) Time: XXXX
-(f) test MSE: XXXX 
-(g) Your answer: XXXX
+* strategy: median
+* poly degree: 3
+* n neighbors: 10
+* weight: distance
+(c2) Best MSE: 1.1943
+(d) Time: 7.13
+(f) test MSE: 1.2398 
+(g) Your answer: The optimized KNN pipeline achieves a test MSE of 1.24, which is lower than the test MSE of 1.75 from the linear regression pipeline. This indicates that the KNN model provides better predictive performance for water temperature, likely due to its ability to capture nonlinear and local relationships among the predictors that are not well modeled by linear regression with polynomial terms.
 
 (5) - (Repeat of (4) with RandomizedGridSearch)
 (c1) Best hyperparameters: 
-* strategy: XXXX
-* poly degree: XXXX
-* n neighbors: XXXX
-* weight: XXXX
-(c2) Best MSE: XXXX
-(d) Time: XXXX
-(f) test MSE: XXXX 
-(g) Your answer: XXXX
-(h) Your answer: XXXX
+* strategy: median
+* poly degree: 3
+* n neighbors: 10
+* weight: distance
+(c2) Best MSE: 1.1943
+(d) Time: 2.02
+(f) test MSE: 1.2398 
+(g) Your answer: The optimized KNN pipeline achieves a test MSE of 1.2398, which is lower than the test MSE of 1.7543 from the linear regression pipeline in part 2. This indicates that the optimized KNN model provides better predictive performance for water temperature, likely because it is able to capture nonlinear and local relationships in the data that the linear model cannot.
+(h) Your answer: Both GridSearchCV and RandomizedSearchCV identified the same optimal hyperparameter combination and achieved identical cross-validated MSE and test MSE. However, RandomizedSearchCV completed in 1.85 seconds, compared to 7.04 seconds for GridSearchCV, making it about 4 times faster. This demonstrates that RandomizedSearchCV can achieve comparable predictive performance to GridSearchCV while being significantly more computationally efficient.
 
 (6) 
-(b1) Training MSE: XXXX
-(b2) Test MSE: XXXX 
-(c) Your answer: XXXX
+(b1) Training MSE: 0.0000
+(b2) Test MSE: 1.4624 
+(c) Your answer: No, although the model fits the training data perfectly, the test MSE is higher than the test MSE from the optimized numeric-only KNN model. This indicates that including the categorical variables does not improve predictive performance and instead leads to overfitting.
 
 (7) 
-(b) Your answer: XXXX
+(b) Your answer: One new thing I learned is that pipelines can include custom transformations, such as user-defined functions or custom estimator classes, and that these custom steps can be fully integrated into GridSearchCV or RandomizedSearchCV. 
+
 
